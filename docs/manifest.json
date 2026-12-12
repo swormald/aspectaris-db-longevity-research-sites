@@ -5,5 +5,9 @@
   "entrypoints": {
     "recordIndex": "index.json",
     "snapshot": "sites.json"
-  }
+  },
+  "name": "Db Longevity Research Sites",
+  "provides": [
+    "aspectaris.geo-sites.v1"
+  ]
 }
