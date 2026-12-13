@@ -27,7 +27,15 @@ jobs:
             npm run build
             mv dist _site
           else
-            cp -r docs _site
+            mkdir -p _site
+            cp -R site/. _site/
+            cp manifest.json _site/
+            for folder in project data assets schemas; do
+              if test -d "$folder"; then cp -R "$folder" _site/; fi
+            done
+            if test -f datapackage.json; then cp datapackage.json _site/; fi
+            python3 .github/legacy-directory.py
+            cp _site/data/sites.json _site/sites.json
           fi
           node -e 'const m = require("./_site/manifest.json"); if (m.schemaVersion !== 1 || !m.id || !m.repoType || !m.entrypoints) process.exit(1)'
       - uses: actions/configure-pages@v6
